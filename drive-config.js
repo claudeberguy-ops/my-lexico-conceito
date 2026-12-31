@@ -2,7 +2,7 @@
 /* Configuração pública do Google Drive direto — My Lexico Conceito.
    Client IDs OAuth são identificadores públicos, não senhas.
 
-   Estado honesto (conceito-1.2):
+   Estado honesto (conceito-1.3):
    - Web: reaproveita o webClientId atual do projeto Google Cloud
      "My Lexico" (my-lexico, OAuth External em Production, Drive API
      ativada). Ele só funciona nas origens já autorizadas nesse cliente.
@@ -25,7 +25,7 @@
 (function (root) {
   const config = Object.freeze({
     app: 'my-lexico-conceito',
-    version: 'conceito-1.2',
+    version: 'conceito-1.3',
     webClientId: '1086062267962-l8tqk9l2f5tnj45avqolno59qpedb8pl.apps.googleusercontent.com',
     androidClientId: '',
     androidPackage: 'com.berg.mylexico.conceito',

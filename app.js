@@ -198,7 +198,7 @@ function vHome() {
   <div class="grid cols2">
     ${['en', 'ja'].map(l => `
       <button class="card cat-tile" data-action="open-lang" data-lang="${l}">
-        <div class="top"><h3>${l === 'en' ? '🇬🇧 English' : '🇯🇵 日本語'}</h3>
+        <div class="top"><h3>${l === 'en' ? 'English' : '日本語'}</h3>
         <span class="count">${itemsOf(l).length} itens · ${textsOf(l).length} textos</span></div>
         <div class="mean" style="color:var(--muted)">${pendingCount(l)} p/ aprender</div>
         <div class="progress"><i style="width:${itemsOf(l).length ? Math.round(itemsOf(l).filter(i => i.learned).length / itemsOf(l).length * 100) : 0}%"></i></div>
@@ -234,23 +234,26 @@ function itemRow(i) {
 /* ---------------- biblioteca / categorias ---------------- */
 function langSeg(lang) {
   return `<div class="seg" role="tablist" aria-label="Idioma" style="max-width:420px;margin-bottom:18px">
-    <button class="${lang === 'en' ? 'on' : ''}" data-action="set-lang" data-lang="en">🇬🇧 English</button>
-    <button class="${lang === 'ja' ? 'on' : ''}" data-action="set-lang" data-lang="ja">🇯🇵 日本語</button></div>`;
+    <button class="${lang === 'en' ? 'on' : ''}" data-action="set-lang" data-lang="en">English</button>
+    <button class="${lang === 'ja' ? 'on' : ''}" data-action="set-lang" data-lang="ja">日本語</button></div>`;
 }
 function vLibrary() {
   const lang = route.lang || 'en';
   return `<h1 class="page">Biblioteca</h1>
-  <p class="sub">Tudo que você guardou, organizado do seu jeito.</p>
+  <p class="sub">Tudo que você guardou, por língua e categoria.</p>
   ${langSeg(lang)}
-  <div class="grid cols2">
+  <button class="library-search" data-action="nav" data-route="search" aria-label="Buscar palavra, expressão ou texto">
+    <span aria-hidden="true">⌕</span><span>Buscar palavra, expressão ou texto</span></button>
+  <div class="category-list">
     ${CATS[lang].map(c => {
       const n = c.kind === 'texts' ? textsOf(lang).length : itemsOf(lang, c.id).length;
       const done = c.kind === 'texts' ? textsOf(lang).filter(t => t.studied).length
         : itemsOf(lang, c.id).filter(i => i.learned).length;
-      return `<button class="card cat-tile" data-action="open-cat" data-lang="${lang}" data-cat="${c.id}">
-        <div class="top"><h3>${c.icon} ${c.title}</h3><span class="count">${n} ${c.kind === 'texts' ? 'textos' : 'itens'}</span></div>
-        <div style="color:var(--muted);font-size:.9rem">${n ? done + ' concluído(s)' : 'Nada aqui ainda — toque para começar'}</div>
-        <div class="progress"><i style="width:${n ? Math.round(done / n * 100) : 0}%"></i></div></button>`;
+      const unit = c.kind === 'texts' ? (n === 1 ? 'texto' : 'textos') : (n === 1 ? 'item' : 'itens');
+      const doneLabel = c.kind === 'texts' ? `${done} concluído${done === 1 ? '' : 's'}` : `${done} aprendida${done === 1 ? '' : 's'}`;
+      return `<button class="category-row" data-action="open-cat" data-lang="${lang}" data-cat="${c.id}">
+        <span class="grow"><b>${c.title}</b><small>${n} ${unit} · ${doneLabel}</small></span>
+        <span class="chev" aria-hidden="true">›</span></button>`;
     }).join('')}
   </div>`;
 }
@@ -798,7 +801,7 @@ function showOnboarding() {
   el.innerHTML = `<div class="box">
     <img src="icon.svg" alt="">
     <h1>My Lexico</h1>
-    <p><b style="color:var(--mint-bright)">By Berg.</b> Seu atlas pessoal de inglês e japonês:
+    <p><b style="color:var(--mint-bright)">By Berg.</b> Seu dicionário pessoal de inglês e japonês:
     um dicionário-caderno onde você guarda palavras, expressões e textos com áudio —
     e revisa <b>manualmente</b>, no seu ritmo.</p>
     <div class="feats">

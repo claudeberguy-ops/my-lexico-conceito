@@ -65,7 +65,7 @@ check('onboarding aparece', await ev(`!!document.querySelector('.onboard')`));
 await shot('01-onboarding-390.png');
 await click('[data-action="onboard-example"]');
 await sleep(500);
-check('home com exemplo', await ev(`document.body.innerText.toLowerCase().includes('atlas de línguas')`));
+check('home protótipo redistribuído', await ev(`document.body.innerText.includes('Bom estudo.')&&document.body.innerText.toLowerCase().includes('continuar')&&!document.querySelector('.hero')&&!document.querySelector('.fab')`));
 check('base exemplo carregada', await ev(`window.__conceito.state.items.length === 10 && window.__conceito.state.texts.length === 2`));
 await shot('02-home-claro-390.png');
 // biblioteca + categoria expr fluxo letra->base->expressão
@@ -81,7 +81,7 @@ check('verbete abre', await ev(`document.body.innerText.includes('mesa da cozinh
 check('exemplo do verbete não vira true', await ev(`document.body.innerText.includes('We play cards at the kitchen table.')`));
 await shot('05-verbete-390.png');
 // adicionar item com validação tradução obrigatória
-await click('.fab'); await sleep(300);
+await click('.add-top'); await sleep(300);
 await click('[data-action="add-item"]'); await sleep(300);
 await ev(`document.querySelector('[name=term]').value='harbor'; document.querySelector('#item-form').requestSubmit(); true`);
 await sleep(300);
@@ -92,11 +92,11 @@ check('item adicionado', await ev(`window.__conceito.state.items.some(i=>i.term=
 // texto com áudio: abrir exemplo, aprender palavra, destaque frase, player estado
 await ev(`window.__conceito.go({name:'texts',lang:'en'}); true`); await sleep(300);
 await click('[data-action="open-text"]'); await sleep(400);
-check('leitor com desconhecidas destacadas', await ev(`document.querySelectorAll('.unknown').length >= 3`));
+check('leitor Ler sem legenda + desconhecidas', await ev(`document.querySelectorAll('.unknown').length >= 3&&document.body.innerText.includes('Destacar')&&!document.querySelector('.legend')`));
 await shot('06-texto-audio-390.png');
 await click('[data-action="learn-word"][data-word="explorer"]'); await sleep(400);
 check('já aprendi move palavra', await ev(`window.__conceito.state.texts[0].learnedWords.includes('explorer')`));
-await click('[data-action="reader-mode"][data-mode="phrase"]'); await sleep(300);
+await click('[data-action="reader-mode"][data-mode="word"]'); await sleep(200); await click('[data-action="reader-mode"][data-mode="phrase"]'); await sleep(300);
 await click('[data-sent="0"]'); await sleep(400);
 check('destaque frase salva', await ev(`window.__conceito.state.texts[0].highlights.some(h=>h.kind==='phrase')`));
 await click('[data-action="toggle-studied"]'); await sleep(300);
@@ -147,7 +147,7 @@ await shot('13-biblioteca-jp-desktop-1280.png');
 check('sem overflow horizontal desktop', await ev(`document.documentElement.scrollWidth <= 1280`));
 await viewport(390, 844); await sleep(300);
 check('sem overflow horizontal mobile', await ev(`document.documentElement.scrollWidth <= 390`));
-check('settings paridade', await ev(`window.__conceito.version==='conceito-1.2'`));
+check('settings paridade', await ev(`window.__conceito.version==='conceito-1.3'`));
 check('backup formato atual', await ev(`window.__conceito.buildBackup().then(b=>b.format==='my-lexico-backup'&&!!b.checksum&&!!b.data.languages.en)`));
 check('zero erros JS', errors.length === 0, errors.join(' | ').slice(0, 300));
 

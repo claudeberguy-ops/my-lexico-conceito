@@ -1,9 +1,9 @@
-/* My Lexico Conceito — service worker conceito-1.2.
+/* My Lexico Conceito — service worker conceito-1.3.
    Offline depois do primeiro acesso; atualização só quando a pessoa
    aceita no aviso (SKIP_WAITING), nunca no meio do estudo.
-   Cache próprio (conceito-1.2): a limpeza apaga só caches antigos do
+   Cache próprio (conceito-1.3): a limpeza apaga só caches antigos do
    Conceito, nunca o cache do My Lexico principal na mesma origem. */
-const CACHE = 'conceito-1.2';
+const CACHE = 'conceito-1.3';
 const ASSETS = ['./', 'index.html', 'privacy.html', 'boot.js', 'style.css',
   'core.js', 'drive-config.js', 'anki.js', 'app.js', 'parity.js',
   'data.json', 'manifest.webmanifest', 'icon.svg',

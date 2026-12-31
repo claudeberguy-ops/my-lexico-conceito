@@ -6,15 +6,20 @@ não altera site, repo principal, APK principal nem a base de ninguém.
 
 ## Identidade
 
-"Atlas de línguas": verde-petróleo profundo, menta e coral; bússola como
-símbolo; painéis grandes e arredondados; navegação pensada para o polegar
-(abas embaixo + botão central de adicionar no celular, trilho lateral no
-desktop). Unissex, mais masculino, sem cara de caderno nem de revista.
+Protótipo Figma aprovado: fundo papel quente, verde-petróleo e coral,
+hierarquia simples e respiro. Início prioriza continuar/hoje/línguas;
+Biblioteca usa lista compacta; o leitor separa Ler de Destacar. Navegação
+inferior sem botão flutuante central e trilho lateral no desktop.
 
 ## Links
 
 - Site: https://claudeberguy-ops.github.io/my-lexico-conceito/
-- Release/APK: https://github.com/claudeberguy-ops/my-lexico-conceito/releases/tag/conceito-1.2
+- Release/APK: https://github.com/claudeberguy-ops/my-lexico-conceito/releases/tag/conceito-1.3
+
+## conceito-1.3 — layout do protótipo Figma
+
+Distribuição de informações refeita conforme o protótipo aprovado, sem
+perder funcionalidades, base local ou fonte Muito pequena.
 
 ## conceito-1.2 — fonte Muito pequena + correções UX
 
@@ -24,15 +29,15 @@ usa escala 0,84 para um visual mais elegante, sem reduzir alvos de toque.
 ## conceito-1.1 — paridade
 
 Todas as funcionalidades que rodam no My Lexico atual foram aplicadas
-neste conceito, mantendo o layout atlas. Ver `PARIDADE.md` e `CHANGELOG.md`.
+neste conceito. Ver `PARIDADE.md` e `CHANGELOG.md`.
 Exceção honesta: login Drive direto no APK aguarda cliente OAuth Android
 próprio para `com.berg.mylexico.conceito` + SHA-1; manual funciona.
 
 ## O que funciona
 
 - Onboarding curto: começar vazio ou com exemplo removível (nunca seed fixo).
-- Home útil: continuar de onde parou, pendências, sequência, heatmap,
-  palavra em destaque, recentes.
+- Home útil: continuar, hoje em faixa única, línguas, heatmap,
+  palavra do dia e recentes; backup só discreto no fim.
 - Biblioteca EN/JP com as categorias do corpo inicial; expressões no fluxo
   letra → palavra base pura → expressão completa.
 - Verbete completo: significado, definição, pronúncia, exemplo + tradução,

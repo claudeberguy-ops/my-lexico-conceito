@@ -1,15 +1,16 @@
-# Matriz de paridade — My Lexico atual → Conceito conceito-1.2
+# Matriz de paridade — My Lexico atual → Conceito conceito-1.3
 
-Visual mantido: atlas de línguas (petróleo/menta/coral, bússola, abas + botão
-central, trilho desktop). Nenhum retorno ao editorial. App/site/APK publicados
-não foram tocados; conceito é teste local separado, APK ao lado.
+Visual conceito-1.3: protótipo Figma aprovado (papel quente,
+verde-petróleo/coral, sem hero gigante nem botão flutuante central).
+App/site/APK principais não foram tocados; conceito é repo separado,
+APK ao lado.
 
-| Área | Atual v9.3.1 | Conceito 1.2 | Estado |
+| Área | Atual v9.3.1 | Conceito 1.3 | Estado |
 |---|---|---|---|
 | Base/categorias | EN/JP vazia, categorias exatas | idem + exemplo removível | OK |
 | Expressões | letra/gojūon → base pura → expressão | idem | OK |
 | Verbete | significado/definição/pronúncia/leitura/tipo/exemplo+PT/collocations/chunks/tags/favorito/Anki/status | idem | OK |
-| Texto com áudio | título menor sem grifo; Palavra p/ aprender/aprendida; tradução menor vermelha; já aprendi/voltar/desfazer duplicatas/sem verbete; estudado contornado; player velocidade/repetir/frase; clique não seleciona/toca; seleção guiada tradução PT obrigatória; destaques palavra âmbar/frase azul sublinhada/parágrafo verde sublinhado + legenda/lista/remover; JP parágrafos create/edit/import/reload | idem no atlas | OK |
+| Texto com áudio | título menor sem grifo; Palavra p/ aprender/aprendida; tradução menor vermelha; já aprendi/voltar/desfazer duplicatas/sem verbete; estudado contornado; player velocidade/repetir/frase; clique não seleciona/toca; seleção guiada tradução PT obrigatória; destaques palavra âmbar/frase azul sublinhada/parágrafo verde sublinhado + legenda/lista/remover; JP parágrafos create/edit/import/reload | idem no layout Figma | OK |
 | Home/Estudo | continuar/hoje/heatmap/streak/total/palavra do dia/contagens/última atividade/recentes/revisão/progresso/histórico | idem | OK |
 | Histórico | data/filtros/tap/status; abrir não conta | idem + filtro idioma/dia | OK |
 | Revisão | manual, graus registram | manual, Errei/Difícil/Bom/Fácil/pular/pausar, escopo/limite; sem FSRS/agendamento | OK |
@@ -39,3 +40,10 @@ autorizada. Manual pelo seletor/compartilhar é o caminho funcional no conceito.
 
 ## Correções UX conceito-1.2
 Teste profundo pré-ajuste (conceito-1.1) achou heatmap 15×15, chips 40 px, switches 34 px, toasts empilhados sobre player, título do player truncado, home vazia com CTA de revisão/continuar obsoleto, labels de modal sem associação e erro JSON técnico. Corrigidos na web e no APK conceito-1.2; heatmap ficou 28×28 por ser grade de dias, ainda menor que 44 px.
+
+
+## Layout conceito-1.3
+Início continuar → hoje em faixa única → línguas → backup discreto;
+Biblioteca idioma/busca/lista compacta sem emoji/barras; leitor
+Ler/Destacar, legenda só ao destacar, vocabulário resumido expansível e
+player compacto. Demais telas seguem a mesma paleta/hierarquia.

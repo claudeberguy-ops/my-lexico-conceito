@@ -1,5 +1,17 @@
 # Changelog — My Lexico Conceito
 
+## conceito-1.3 — 2026-12-31
+- Layout aprovado no protótipo Figma aplicado à web e ao Android:
+  fundo papel quente, verde-petróleo/coral e distribuição de informações
+  refeita sem hero gigante, backup antes do estudo, caixinhas fragmentadas,
+  emoji/barras nas categorias ou botão flutuante central.
+- Início: continuar → hoje em faixa única → línguas → backup discreto,
+  mantendo heatmap, palavra do dia e recentes abaixo.
+- Biblioteca: idioma, busca e categorias em lista compacta.
+- Texto com áudio: Ler/Destacar separados, legenda/instruções só ao
+  destacar, texto com respiro, vocabulário resumido expansível e player
+  compacto. Todas as funções de paridade e a fonte Muito pequena ficam.
+
 ## conceito-1.2 — 2026-12-31
 - Correção de CI/Node: `anki.js` usa `globalThis` como fallback UMD e os
   scripts clássicos `.js` voltam a ser carregados como CommonJS pelos testes

@@ -1,4 +1,4 @@
-/* My Lexico Conceito — boot (conceito-1.2).
+/* My Lexico Conceito — boot (conceito-1.3).
    1) Aplica tema/fonte/movimento salvos antes de pintar (sem piscar),
       lendo o estado local próprio do Conceito.
    2) Registra o service worker para funcionar offline depois do
@@ -29,7 +29,7 @@
   } catch (e) { /* primeira visita: vale o padrão do CSS */ }
 
   var boot = {
-    version: 'conceito-1.2',
+    version: 'conceito-1.3',
     registration: null,
     updateAvailable: false,
     applyUpdate: function () { return false; },

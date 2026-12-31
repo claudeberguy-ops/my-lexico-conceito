@@ -1,7 +1,7 @@
 'use strict';
-/* Paridade conceito-1.2: todas as melhorias do My Lexico atual,
+/* Paridade conceito-1.3: todas as melhorias do My Lexico atual,
    adaptadas ao visual atlas. Revisão continua manual. */
-const APP_VERSION_CONCEITO = 'conceito-1.2';
+const APP_VERSION_CONCEITO = 'conceito-1.3';
 const ELEVEN_KEY_CONCEITO = 'my-lexico-conceito-elevenlabs-v1';
 const CAT_ID_MAP = { texto:'texto-com-audio', palavras:'palavras-soltas', collocations:'collocations', chunks:'chunks', phrasal:'phrasal-verbs', idioms:'idioms', hiragana:'hiragana', katakana:'katakana', kanji:'kanji', expressoes:'expressoes' };
 const CAT_ID_REVERSE = Object.fromEntries(Object.entries(CAT_ID_MAP).map(([a,b])=>[b,a]));
@@ -160,20 +160,18 @@ function shell(content){
   const tab=route.name;
   const navBtn=(name,icon,label)=>`<button class="${tab===name?'on':''}" data-action="nav" data-route="${name}" aria-current="${tab===name?'page':'false'}">${ico(icon)}<span>${label}</span></button>`;
   return `<div class="shell"><aside class="rail">
-    <div class="brand"><img src="icon.svg" alt=""><div><b>My Lexico</b><span>Conceito · By Berg</span></div></div>
+    <div class="brand"><div><b>My Lexico</b><span>Conceito · By Berg</span></div></div>
     <nav aria-label="Principal">${navBtn('home','home','Início')}${navBtn('library','book','Biblioteca')}
     ${navBtn('review','review','Revisar')}${navBtn('history','chart','Histórico')}${navBtn('settings','gear','Configurações')}</nav>
     <div class="spacer"></div><button class="add-btn" data-action="add-menu">+ Adicionar</button></aside>
     <main class="main" id="main"><div class="topbar">
-      <div class="brand-mini"><img src="icon.svg" alt=""><b>My Lexico</b></div>
+      <div class="brand-mini"><b>My Lexico</b></div>
       <label class="searchbox ${tab==='search'?'show':''}">${ico('search')}
       <input id="global-search" type="search" placeholder="Buscar palavra, expressão ou texto…" value="${esc(route.name==='search'?route.query||'':'')}" aria-label="Busca global"></label>
-      <button class="icon-btn" data-action="nav" data-route="search" aria-label="Buscar">${ico('search')}</button>
+      <button class="icon-btn add-top" data-action="add-menu" aria-label="Adicionar">+</button>
       <button class="icon-btn" data-action="nav" data-route="settings" aria-label="Configurações">${ico('gear')}</button></div>
       ${content}</main>
-    <button class="fab" data-action="add-menu" aria-label="Adicionar">+</button>
-    <nav class="tabbar" aria-label="Principal">${navBtn('home','home','Início')}${navBtn('library','book','Biblioteca')}
-    <span class="tab-gap"></span>${navBtn('review','review','Revisar')}${navBtn('history','chart','Histórico')}</nav></div>`;
+    <nav class="tabbar" aria-label="Principal">${navBtn('home','home','Início')}${navBtn('library','book','Biblioteca')}${navBtn('review','review','Revisar')}${navBtn('history','chart','Histórico')}</nav></div>`;
 }
 function render(){
   applyPrefs();
@@ -214,44 +212,46 @@ function vHome(){
   const pending=pendingCount('en')+pendingCount('ja');const stats=streakStatsP();
   const recent=[...S.items].sort((a,b)=>b.updated-a.updated).slice(0,5);
   const spotlight=wordOfDayP();const last=S.lastOpen&&[...S.items,...S.texts].some(x=>x.id===S.lastOpen.id)?S.lastOpen:null;
-  const today=todayKey();const todayCount=studyHistoryP().filter(h=>todayKey(new Date(h.ts))===today).length;
   const backupWarn=(S.items.length||S.texts.length)&&S.settings.backupReminder&&S.meta.lastChangeAt&&(!S.meta.lastBackupAt||S.meta.lastChangeAt>S.meta.lastBackupAt);
-  return `<section class="hero"><div class="kicker">Seu atlas de línguas · By Berg</div><h1>My Lexico</h1>
-    <p>Um dicionário-caderno pessoal de inglês e japonês. Você monta a base, você decide o que revisar. Sem algoritmo mandando no seu estudo.</p>
-    <div class="row">${total?`<button class="btn coral" data-action="nav" data-route="review">Revisar manualmente${pending?` · ${pending} pendente${pending>1?'s':''}`:''}</button>
-    <button class="btn ghost" data-action="add-menu">+ Adicionar algo novo</button>`:`<button class="btn coral" data-action="add-menu">+ Adicionar a primeira palavra ou texto</button>
-    <button class="btn ghost" data-action="load-example">Ver exemplo removível</button>`}</div></section>
-  ${backupWarn?`<div class="notice" role="status">Há alterações sem backup confirmado. <button data-action="export">Exportar agora</button></div>`:''}
-  <div class="stat-row"><div class="stat"><b>${total}</b><span>itens na sua base</span></div>
-    <div class="stat"><b>${learned}</b><span>já aprendidos</span></div>
-    <div class="stat"><b>${stats.current}🔥</b><span>dias seguidos · maior ${stats.longest}</span></div></div>
-  ${last?`<div class="section-title"><h2>Continuar de onde parou</h2></div>
-    <button class="row-item" data-action="continue"><span class="grow"><span class="term">${esc(last.label)}</span><br>
-    <span class="mean">${esc(last.sub||'')}</span></span><span class="badge">abrir →</span></button>`:''}
+  const dateLabel=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace('-feira','').toUpperCase();
+  const lastObj=last?(last.kind==='text'?S.texts.find(x=>x.id===last.id):S.items.find(x=>x.id===last.id)):null;
+  const lastSpeak=lastObj?(last.kind==='text'?splitSentences(lastObj.body,lastObj.lang).flat()[0]||lastObj.title:lastObj.term):'';
+  const continueHtml=last?`<section class="continue-card"><div class="kicker">Continuar</div>
+      <h2>${esc(last.label)}</h2><p>${esc(last.sub||'')}</p>
+      <div class="continue-actions"><button class="btn light" data-action="continue">Abrir</button>
+      <button class="btn outline-light" data-action="speak" data-text="${esc(lastSpeak)}" data-lang="${lastObj.lang}">▶ Ouvir</button></div></section>`
+    :total?`<section class="continue-card"><div class="kicker">Continuar</div><h2>Revisar manualmente</h2>
+      <p>${pending} p/ aprender · você escolhe o ritmo</p><div class="continue-actions">
+      <button class="btn light" data-action="nav" data-route="review">Começar revisão</button>
+      <button class="btn outline-light" data-action="add-menu">+ Adicionar</button></div></section>`
+    :`<section class="continue-card"><div class="kicker">Começar</div><h2>Sua base, do seu jeito</h2>
+      <p>Adicione a primeira palavra ou texto, ou explore um exemplo removível.</p><div class="continue-actions">
+      <button class="btn light" data-action="add-menu">+ Adicionar o primeiro item</button>
+      <button class="btn outline-light" data-action="load-example">Ver exemplo</button></div></section>`;
+  return `<div class="home-head"><div class="date-kicker">${esc(dateLabel)}</div><h1>Bom estudo.</h1>
+    <p>Continue de onde parou.</p></div>
+  ${continueHtml}
   <div class="section-title"><h2>Hoje</h2><button data-action="nav" data-route="progress">progresso →</button></div>
-  <div class="card study-today"><div><b>${todayCount}</b><span>registros de estudo hoje</span></div>
-    <div><b>${pending}</b><span>p/ aprender</span></div><div><b>${stats.total}</b><span>dias estudados</span></div>
-    <div class="chiprow"><button class="btn primary small" data-action="nav" data-route="review">Revisão de hoje</button>
-    <button class="btn ghost small" data-action="nav" data-route="progress">Progresso</button>
-    <button class="btn ghost small" data-action="nav" data-route="history">Histórico</button></div></div>
-  <div class="section-title"><h2>Escolha o idioma</h2></div><div class="grid cols2">
-    ${['en','ja'].map(l=>`<button class="card cat-tile" data-action="open-lang" data-lang="${l}">
-      <div class="top"><h3>${l==='en'?'🇬🇧 English':'🇯🇵 日本語'}</h3><span class="count">${itemsOf(l).length} itens · ${textsOf(l).length} textos</span></div>
-      <div class="mean" style="color:var(--muted)">${pendingCount(l)} p/ aprender · última atividade ${lastActivityP(l)}</div>
-      <div class="progress"><i style="width:${itemsOf(l).length?Math.round(itemsOf(l).filter(i=>i.learned).length/itemsOf(l).length*100):0}%"></i></div></button>`).join('')}</div>
+  <section class="today-strip" aria-label="Resumo de hoje">
+    <div><b>${pending}</b><span>p/ revisar</span></div>
+    <div><b>${learned}</b><span>aprendidas</span></div>
+    <div><b>${stats.current}</b><span>dias seguidos</span></div></section>
+  <div class="study-links"><button data-action="nav" data-route="review">Revisão de hoje</button>
+    <button data-action="nav" data-route="progress">Progresso</button>
+    <button data-action="nav" data-route="history">Histórico</button></div>
+  <div class="section-title"><h2>Suas línguas</h2></div>
+  <div class="language-list">${['en','ja'].map(l=>`<button data-action="open-lang" data-lang="${l}">
+      <span class="grow"><b>${l==='en'?'English':'日本語'}</b><small>${itemsOf(l).length} itens · ${textsOf(l).length} textos · ${pendingCount(l)} p/ aprender · última atividade ${lastActivityP(l)}</small></span>
+      <span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>
   <div class="section-title"><h2>Dias estudados</h2><button data-action="nav" data-route="history">ver histórico →</button></div>
-  <div class="card">${heatCells(16)}<p style="color:var(--muted);margin:12px 0 0">Cada quadradinho é um dia. Só abrir o app não conta.</p></div>
+  <div class="card heat-card">${heatCells(16)}<p>Cada quadradinho é um dia. Só abrir o app não conta.</p></div>
   ${spotlight?`<div class="section-title"><h2>Palavra do dia da sua base</h2></div>
-    <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-      <div style="flex:1;min-width:200px"><div style="font-size:1.7rem;font-weight:850">${esc(spotlight.term)}</div>
-      <div style="color:var(--muted)">${esc(spotlight.meaning)}</div></div>
+    <div class="card spotlight"><div class="grow"><div class="spot-term">${esc(spotlight.term)}</div>
+      <div class="spot-mean">${esc(spotlight.meaning)}</div></div>
       <button class="btn ghost" data-action="speak" data-text="${esc(spotlight.term)}" data-lang="${spotlight.lang}">${ico('sound')} Ouvir</button>
-      <button class="btn primary" data-action="open-entry" data-id="${spotlight.id}">Abrir verbete</button></div>`
-    :`<div class="card empty" style="margin-top:26px"><div class="big">🧭</div><h3>Sua base está vazia — e isso é bom</h3>
-      <p>Adicione a primeira palavra ou texto, ou carregue um exemplo removível.</p>
-      <div class="chiprow" style="justify-content:center"><button class="btn primary" data-action="add-menu">Adicionar o primeiro item</button>
-      <button class="btn ghost" data-action="load-example">Carregar exemplo de teste</button></div></div>`}
-  ${recent.length?`<div class="section-title"><h2>Recentes</h2></div><div class="list">${recent.map(i=>itemRow(i)).join('')}</div>`:''}`;
+      <button class="btn primary" data-action="open-entry" data-id="${spotlight.id}">Abrir verbete</button></div>`:''}
+  ${recent.length?`<div class="section-title"><h2>Recentes</h2></div><div class="list compact-list">${recent.map(i=>itemRow(i)).join('')}</div>`:''}
+  ${backupWarn?`<div class="backup-discreet" role="status">Backup pendente · <button data-action="export">Exportar</button></div>`:''}`;
 }
 function vProgressP(){
   const stats=streakStatsP();const byCat=[];
@@ -262,11 +262,11 @@ function vProgressP(){
   <h1 class="page" style="margin-top:14px">Progresso</h1><p class="sub">Manual, no seu ritmo. Nenhum agendamento automático.</p>
   <div class="stat-row"><div class="stat"><b>${S.items.filter(i=>i.learned).length}/${S.items.length}</b><span>itens aprendidos</span></div>
   <div class="stat"><b>${reviews}</b><span>revisões registradas</span></div>
-  <div class="stat"><b>${stats.current}🔥</b><span>sequência · maior ${stats.longest} · ${stats.total} dias</span></div></div>
+  <div class="stat"><b>${stats.current}</b><span>sequência · maior ${stats.longest} · ${stats.total} dias</span></div></div>
   <div class="card" style="margin-top:14px">${heatCells(20)}</div>
   <div class="section-title"><h2>Por categoria</h2></div>
   ${byCat.length?`<div class="list">${byCat.map(c=>`<div class="card"><div class="top" style="display:flex;justify-content:space-between"><b>${c.lang==='en'?'English':'日本語'} · ${esc(c.title)}</b><span>${c.learned}/${c.total}</span></div>
-    <div class="progress" style="margin-top:10px"><i style="width:${Math.round(c.learned/c.total*100)}%"></i></div></div>`).join('')}</div>`
+</div>`).join('')}</div>`
     :'<div class="card empty"><h3>Sem itens ainda</h3><p>Seu progresso aparece quando sua base crescer.</p></div>'}
   <div class="chiprow" style="margin-top:18px"><button class="btn primary" data-action="nav" data-route="review">Revisar manualmente</button>
   <button class="btn ghost" data-action="nav" data-route="history">Histórico</button></div>`;
@@ -294,7 +294,7 @@ function vCategory(){
     shown=base?items.filter(i=>(i.base||i.term)===base):(letter?[]:items);
   }
   return `<button class="btn ghost small" data-action="nav" data-route="library">${ico('back')} Biblioteca</button>
-  <h1 class="page" style="margin-top:14px">${c.icon} ${c.title}</h1>
+  <h1 class="page" style="margin-top:14px">${c.title}</h1>
   <p class="sub">${LANGS[lang].label} · ${itemsOf(lang,cat).length} itens</p>
   <div class="toolbar"><div class="chiprow">
     ${[['','Tudo'],['pending','P/ aprender'],['learned','Aprendidas'],['favorite','★ Favoritos']].map(([v,l])=>`<button class="chip ${(route.filter||'')===v?'on':''}" data-action="cat-filter" data-filter="${v}">${l}</button>`).join('')}
@@ -307,7 +307,7 @@ function vCategory(){
     ${letter?'<button data-action="set-letter" data-letter="" style="width:auto;padding:0 14px">todas</button>':''}</div>
   ${baseHtml}
   ${shown.length?`<div class="list">${shown.map(i=>itemRow(i)).join('')}</div>`
-    :`<div class="card empty"><div class="big">${c.icon}</div><h3>${itemsOf(lang,cat).length?'Nada neste filtro / escolha a base':'Nada em '+c.title+' ainda'}</h3>
+    :`<div class="card empty"><h3>${itemsOf(lang,cat).length?'Nada neste filtro / escolha a base':'Nada em '+c.title+' ainda'}</h3>
       <p>Adicione um item ou limpe os filtros.</p><button class="btn primary" data-action="add-item" data-lang="${lang}" data-cat="${cat}">+ Adicionar</button></div>`}`;
 }
 function vEntry(){
@@ -350,7 +350,7 @@ function vTexts(){
     return `<button class="row-item" data-action="open-text" data-id="${t.id}"><span class="grow">
       <span class="term">${esc(t.title)}</span><br><span class="mean">${pend} p/ aprender · ${t.learnedWords.length} aprendida(s) · editado ${fmtDate(t.updated)}</span></span>
       <span class="badge ${t.studied?'':'pending'}">${t.studied?'✓ estudado':'não estudado'}</span></button>`;}).join('')}</div>`
-    :`<div class="card empty"><div class="big">🎧</div><h3>Nenhum texto ainda</h3><p>Cole um texto e marque as palavras novas.</p>
+    :`<div class="card empty"><h3>Nenhum texto ainda</h3><p>Cole um texto e marque as palavras novas.</p>
       <button class="btn primary" data-action="add-text" data-lang="${lang}">+ Adicionar texto</button></div>`}`;
 }
 function splitSentences(body,lang){
@@ -396,15 +396,25 @@ function vReader(){
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost small" data-action="speak" data-text="${esc(w)}" data-lang="${t.lang}" aria-label="Ouvir ${esc(w)}">${ico('sound')}</button>
     ${learned?`<button class="btn ghost small" data-action="unlearn-word" data-id="${t.id}" data-word="${esc(w)}">↩ voltar</button>`
       :`<button class="btn primary small" data-action="learn-word" data-id="${t.id}" data-word="${esc(w)}">✓ já aprendi</button>`}</span></div>`;};
-  return `<button class="btn ghost small" data-action="back">${ico('back')} Voltar</button>
-  <h1 class="page reader-title" style="margin-top:14px">${esc(t.title)}</h1>
-  <p class="sub">${LANGS[t.lang].label} · ${t.studied?'✓ estudado':'ainda não estudado'} · criado ${fmtDate(t.created)} · editado ${fmtDate(t.updated)}${t.lastStudied?' · estudado em '+fmtDate(t.lastStudied):''}</p>
-  <div class="seg" role="group" aria-label="Destacar" style="max-width:640px;margin-bottom:10px">
-    ${[['ler','📖 Ler'],['word','Palavra'],['phrase','Frase'],['paragraph','Parágrafo']].map(([m,l])=>`<button class="${reader.mode===m?'on':''}" data-action="reader-mode" data-mode="${m}">${l}</button>`).join('')}</div>
-  <p class="hint-line">Destacar: toque no trecho; toque de novo remove. Clicar no texto não seleciona tudo nem toca áudio. Selecione manualmente para adicionar.</p>
+  const highlighting=reader.mode!=='ler';
+  return `<button class="back-link" data-action="back">‹ Biblioteca</button>
+  <div class="reader-kicker">Texto com áudio · ${LANGS[t.lang].label}</div>
+  <h1 class="page reader-title">${esc(t.title)}</h1>
+  <p class="sub reader-meta">${t.studied?'✓ estudado':'Ainda não estudado'} · ${pend.length} palavra${pend.length===1?'':'s'} p/ aprender · criado ${fmtDate(t.created)} · editado ${fmtDate(t.updated)}${t.lastStudied?' · estudado em '+fmtDate(t.lastStudied):''}</p>
+  <div class="seg reader-mode" role="group" aria-label="Modo do leitor">
+    <button class="${!highlighting?'on':''}" data-action="reader-mode" data-mode="ler">Ler</button>
+    <button class="${highlighting?'on':''}" data-action="reader-mode" data-mode="${highlighting?reader.mode:'word'}">Destacar</button></div>
+  ${highlighting?`<div class="seg highlight-mode" role="group" aria-label="Tipo de destaque">
+    ${[['word','Palavra'],['phrase','Frase'],['paragraph','Parágrafo']].map(([m,l])=>`<button class="${reader.mode===m?'on':''}" data-action="reader-mode" data-mode="${m}">${l}</button>`).join('')}</div>
+  <p class="hint-line">Toque no trecho para destacar; toque de novo para remover. Selecione manualmente para adicionar ao dicionário.</p>
   <div class="legend"><span><i class="sw unknown-sw"></i>p/ aprender</span><span><i class="sw word-sw"></i>palavra</span>
-    <span><i class="sw phrase-sw"></i>frase sublinhada</span><span><i class="sw para-sw"></i>parágrafo sublinhado</span></div>
+    <span><i class="sw phrase-sw"></i>frase sublinhada</span><span><i class="sw para-sw"></i>parágrafo sublinhado</span></div>`:''}
   <article class="card reader" data-mode="${reader.mode}" id="reader-body">${bodyHtml}</article>
+  <section class="vocab-summary" aria-label="Vocabulário do texto">
+    <details ${pend.length?'open':''}><summary><span>Palavra p/ aprender (${pend.length})</span><span class="count-badge pending-count">${pend.length}</span></summary>
+      <div class="vocab-rows">${pend.length?pend.map(w=>wordRow(w,false)).join(''):'<p class="muted-line">Nenhuma palavra pendente.</p>'}</div></details>
+    <details><summary><span>Palavra aprendida (${t.learnedWords.length})</span><span class="count-badge">${t.learnedWords.length}</span></summary>
+      <div class="vocab-rows">${t.learnedWords.length?t.learnedWords.map(w=>wordRow(w,true)).join(''):'<p class="muted-line">As que você aprender aparecem aqui.</p>'}</div></details></section>
   <div class="player" role="group" aria-label="Player do texto">
     <button class="play small-play" data-action="player-toggle" aria-label="${reader.playing?'Pausar':'Ouvir texto'}">${reader.playing?'❚❚':'▶'}</button>
     <button class="player-btn" data-action="player-prev" aria-label="Frase anterior">⏮</button>
@@ -412,13 +422,8 @@ function vReader(){
     <div class="meta"><b>${esc(t.title)}</b><span>${reader.playing?'tocando frase '+(reader.idx+1):'toque no play'} · ${reader.sentences.length} frases</span></div>
     <label class="sr-only" for="rate">Velocidade</label><select id="rate" data-action-change="rate">
       ${[.7,.85,.95,1,1.1,1.25].map(r=>`<option value="${r}" ${S.settings.rate===r?'selected':''}>${r}×</option>`).join('')}</select>
-    <button class="player-btn ${S.settings.repeatSentence?'on':''}" data-action="player-repeat" aria-pressed="${!!S.settings.repeatSentence}" title="Repetir frase">🔁</button>
+    <button class="player-btn ${S.settings.repeatSentence?'on':''}" data-action="player-repeat" aria-pressed="${!!S.settings.repeatSentence}" title="Repetir frase" aria-label="Repetir frase">↻</button>
     <button class="btn ghost small light-outline" data-action="player-stop">Parar</button></div>
-  <div class="grid cols2" style="margin-top:18px">
-    <section class="card"><h3 style="margin-top:0">Palavra p/ aprender (${pend.length})</h3>
-      ${pend.length?pend.map(w=>wordRow(w,false)).join(''):'<p style="color:var(--muted)">Nenhuma. 🎉</p>'}</section>
-    <section class="card"><h3 style="margin-top:0">Palavra aprendida (${t.learnedWords.length})</h3>
-      ${t.learnedWords.length?t.learnedWords.map(w=>wordRow(w,true)).join(''):'<p style="color:var(--muted)">As que você aprender aparecem aqui.</p>'}</section></div>
   ${t.highlights.length?`<section class="card" style="margin-top:14px"><h3 style="margin-top:0">Destaques (${t.highlights.length})</h3>
     ${t.highlights.map((h,idx)=>`<div class="switch-row"><span class="grow"><b>${h.kind==='word'?'Palavra':h.kind==='phrase'?'Frase':'Parágrafo'}</b><br>${esc(h.text)}</span>
       <button class="btn ghost small" data-action="highlight-remove" data-id="${t.id}" data-index="${idx}">Remover</button></div>`).join('')}</section>`:''}
@@ -451,7 +456,7 @@ function vReview(){
       ${S.items.length?'':'<p style="color:var(--muted);text-align:center">Adicione itens primeiro.</p>'}</div>`;
   }
   if(review.idx>=review.queue.length){
-    return `<h1 class="page">Revisão concluída 🎉</h1><p class="sub">${review.queue.length} item(ns): ${review.learned} aprendido(s), ${review.again} para continuar.</p>
+    return `<h1 class="page">Revisão concluída</h1><p class="sub">${review.queue.length} item(ns): ${review.learned} aprendido(s), ${review.again} para continuar.</p>
     <div class="chiprow"><button class="btn primary" data-action="review-again">Revisar de novo</button>
     <button class="btn ghost" data-action="nav" data-route="home">Início</button></div>`;
   }
@@ -481,7 +486,7 @@ function vHistory(){
   const byDay={};events.forEach(h=>{const k=fmtDate(h.ts);(byDay[k]=byDay[k]||[]).push(h);});
   const stats=streakStatsP();
   return `<h1 class="page">Histórico</h1><p class="sub">Seu rastro de estudo. Abrir o app não conta; toque num dia ou registro.</p>
-  <div class="stat-row"><div class="stat"><b>${stats.current}🔥</b><span>sequência atual</span></div>
+  <div class="stat-row"><div class="stat"><b>${stats.current}</b><span>sequência atual</span></div>
   <div class="stat"><b>${stats.longest}</b><span>maior sequência</span></div>
   <div class="stat"><b>${stats.total}</b><span>dias estudados</span></div></div>
   <div class="card" style="margin-top:14px">${heatCells(20)}${day?`<p>Dia selecionado: <b>${esc(day)}</b> <button data-action="history-day" data-day="">limpar</button></p>`:''}</div>
@@ -631,8 +636,8 @@ function vSettings(){
 function vInfoP(){
   const page=route.page||'help';
   const bodies={
-    news:`<h1 class="page">Novidades ${APP_VERSION_CONCEITO}</h1><p>Nova fonte Muito pequena, menor que a Pequena e mais elegante, mantendo alvos de toque. Correções do teste profundo: toque maior, toast único, player sem cobrir o título, home vazia guiada e acessibilidade. Paridade completa com as funcionalidades do My Lexico atual dentro do conceito atlas: marcações, histórico/heatmap, backup compatível, Drive manual/direto arquitetado, ElevenLabs opcional, Anki import, PWA e Android ao lado.</p>`,
-    help:`<h1 class="page">Ajuda</h1><p>Adicione pelo botão central. Em expressões: letra → palavra base pura → expressão. No texto, selecione manualmente para adicionar com tradução PT obrigatória; destaque palavra/frase/parágrafo tocando no trecho. Revisão é manual: você escolhe quando e o que revisar.</p>`,
+    news:`<h1 class="page">Novidades ${APP_VERSION_CONCEITO}</h1><p>Layout do protótipo Figma aplicado: fundo papel quente, verde-petróleo e coral, informações redistribuídas sem hero gigante, sem botão flutuante central e sem poluição no leitor. Início segue continuar, hoje, línguas e backup discreto; Biblioteca vira lista compacta; Texto com áudio separa Ler e Destacar, resume o vocabulário e usa player compacto. Todas as funcionalidades e a fonte Muito pequena foram preservadas.</p>`,
+    help:`<h1 class="page">Ajuda</h1><p>Adicione pelo + no topo. Em expressões: letra → palavra base pura → expressão. No texto, selecione manualmente para adicionar com tradução PT obrigatória; destaque palavra/frase/parágrafo tocando no trecho. Revisão é manual: você escolhe quando e o que revisar.</p>`,
     privacy:`<h1 class="page">Privacidade</h1><p>Sua base fica neste aparelho. Backup/Drive/compartilhar só quando você manda. Drive direto usa escopo drive.file e pasta visível My Lexico. Chave ElevenLabs fica só no aparelho e fora de backup/Drive. <a href="privacy.html">Texto completo</a>.</p>`};
   return `<button class="btn ghost small" data-action="back">${ico('back')} Configurações</button><div class="card info-page">${bodies[page]||bodies.help}</div>`;
 }
@@ -1078,7 +1083,7 @@ function textForm(prefill={}){
       log('edit',t.title,t.lang,{cat:'texto',targetId:t.id,targetKind:'text'});save();closeModal();reader=null;go({name:'reader',id:t.id,lang:t.lang});toast('Texto atualizado.');}
     else{const text=normalizeTextP({id:uid(),lang:d.lang,title:d.title,body,newWords:words,learnedWords:[],studied:false,highlights:[],created:now,updated:now});
       S.texts.push(text);log('add',text.title,text.lang,{cat:'texto',targetId:text.id,targetKind:'text'});save();closeModal();
-      go({name:'reader',id:text.id,lang:text.lang});toast('Texto adicionado. 🎧');}};
+      go({name:'reader',id:text.id,lang:text.lang});toast('Texto adicionado.');}};
 }
 function pasteDetect(prefillText=''){
   openModal(`<h2>Colar e detectar</h2><p style="color:var(--muted)">Candidatas primeiro; nada entra sem você confirmar e traduzir.</p>

@@ -68,7 +68,7 @@ await shot('15-config-paridade-390.png');
 await ev(`const i=document.querySelector('#settings-search');i.value='eleven';i.dispatchEvent(new Event('input',{bubbles:true}));true`);await sleep(200);
 check('busca configurações',await ev(`[...document.querySelectorAll('.settings-section')].some(s=>s.style.display!=='none'&&s.innerText.includes('ElevenLabs'))`));
 await click('[data-action="info"][data-page="news"]');await sleep(300);
-check('novidades abre',await ev(`document.body.innerText.includes('conceito-1.2')`));
+check('novidades abre',await ev(`document.body.innerText.includes('conceito-1.3')`));
 await click('[data-action="back"]');await sleep(300);
 check('voltar info p/ config',await ev(`document.body.innerText.includes('Configurações')`));
 // favorito/tags/lote
@@ -97,7 +97,7 @@ await click('[data-action="player-repeat"]');await sleep(200);
 check('player repetir',await ev(`window.__conceito.state.settings.repeatSentence===true`));
 // JP literal
 await ev(`window.__conceito.go({name:'texts',lang:'ja'});true`);await sleep(200);
-await click('.fab');await sleep(200);await click('[data-action="add-text"]');await sleep(200);
+await click('.add-top');await sleep(200);await click('[data-action="add-text"]');await sleep(200);
 await ev(`const f=document.querySelector('#text-form');f.querySelector('[name=title]').value='JP literal';f.querySelector('[name=body]').value='これはてすとです。\\\\nかわがながれます。';f.requestSubmit();true`);await sleep(400);
 check('JP literal parágrafos',await ev(`document.querySelectorAll('#reader-body p').length===2`));
 // busca filtros/recentes + histórico/progresso

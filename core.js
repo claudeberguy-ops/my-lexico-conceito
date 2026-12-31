@@ -1,5 +1,5 @@
 'use strict';
-/* Núcleo puro do My Lexico Conceito (conceito-1.2): IDs, validação,
+/* Núcleo puro do My Lexico Conceito (conceito-1.3): IDs, validação,
    mescla, busca, histórico/heatmap e ponte de formatos.
    Reaproveita a lógica e o formato de dados do My Lexico publicado
    v9.3.1 (languages/categories/texts, schemaVersion 2), sem reaproveitar
@@ -464,7 +464,7 @@
      palavras-soltas/phrasal-verbs/texto-com-audio), para importar,
      exportar e comparar sem inventar um terceiro formato. */
   const CONCEITO_STORAGE_KEY = 'my-lexico-conceito-v1';
-  const CONCEITO_VERSION = 'conceito-1.2';
+  const CONCEITO_VERSION = 'conceito-1.3';
   const CATEGORY_TO_DATA = {
     texto: 'texto-com-audio', palavras: 'palavras-soltas',
     collocations: 'collocations', chunks: 'chunks',

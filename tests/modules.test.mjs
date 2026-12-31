@@ -1,4 +1,4 @@
-/* Testes dos módulos/PWA do My Lexico Conceito (conceito-1.2), sem DOM.
+/* Testes dos módulos/PWA do My Lexico Conceito (conceito-1.3), sem DOM.
    Rodar: node tests/modules.test.mjs */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -138,7 +138,7 @@ ok(drive.folderName === 'My Lexico' &&
 /* ---- manifest + atalhos + ícones ---- */
 const manifest = JSON.parse(read('manifest.webmanifest'));
 ok(manifest.name.includes('Conceito') && manifest.display === 'standalone' &&
-   manifest.theme_color === '#0b212b', 'manifest: nome Conceito, standalone, tema atlas');
+   manifest.theme_color === '#f7f5ef', 'manifest: nome Conceito, standalone, tema papel');
 assert.deepEqual(manifest.shortcuts.map(s => s.url),
   ['./#/review', './#/history', './#/search', './#/settings', './#/add']);
 ok(true, 'manifest: atalhos #/review #/history #/search #/settings #/add');
@@ -157,9 +157,9 @@ ok(boot.includes("my-lexico-conceito-v1") && boot.includes("register('sw.js')") 
    boot.includes('SKIP_WAITING') && boot.includes('update-available') &&
    boot.includes('AndroidBridge'),
    'boot: estado Conceito, registro SW, update controlado, pula APK');
-ok(sw.includes("const CACHE = 'conceito-1.2'") && sw.includes('SKIP_WAITING') &&
+ok(sw.includes("const CACHE = 'conceito-1.3'") && sw.includes('SKIP_WAITING') &&
    !sw.includes('my-lexico-v9'),
-   'sw: cache conceito-1.2, sem tocar cache do principal');
+   'sw: cache conceito-1.3, sem tocar cache do principal');
 const assets = [...sw.matchAll(/'([a-z0-9./-]+\.(?:html|js|css|json|webmanifest|svg|png))'/g)]
   .map(m => m[1]);
 const missing = [...new Set(assets)].filter(a => !fs.existsSync(path.join(ROOT, a)));

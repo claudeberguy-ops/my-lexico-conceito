@@ -78,8 +78,8 @@ import javax.crypto.spec.GCMParameterSpec;
  * fica cifrado com chave do AndroidKeyStore e fora de backup.
  */
 public class MainActivity extends Activity {
-    private static final String VERSION_NAME = "conceito-1.2";
-    private static final int VERSION_CODE = 102;
+    private static final String VERSION_NAME = "conceito-1.3";
+    private static final int VERSION_CODE = 103;
 
     // Cliente OAuth Android do Conceito: ainda NAO registrado (ver acima).
     private static final String DRIVE_ANDROID_CLIENT_ID = "";
