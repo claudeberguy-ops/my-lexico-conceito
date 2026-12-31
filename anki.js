@@ -15,7 +15,7 @@
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.LexicoAnki = api;
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : globalThis, function () {
 
 const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);

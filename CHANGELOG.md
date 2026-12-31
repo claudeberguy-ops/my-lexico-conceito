@@ -1,6 +1,9 @@
 # Changelog — My Lexico Conceito
 
 ## conceito-1.2 — 2026-12-31
+- Correção de CI/Node: `anki.js` usa `globalThis` como fallback UMD e os
+  scripts clássicos `.js` voltam a ser carregados como CommonJS pelos testes
+  `.mjs`, sem mudar o comportamento no navegador/Android.
 - Nova opção de fonte **Muito pequena** (escala 0,84), antes de Pequena
   (0,92), aplicada a todo o app e persistente/backup compatível.
 - Chips de configuração com alvo mínimo de 44 px; layout atlas mantido.
