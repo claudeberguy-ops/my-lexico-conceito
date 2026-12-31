@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade — My Lexico Conceito</title>
+<meta name="description" content="Privacidade do My Lexico Conceito, conceito paralelo do dicionário pessoal de inglês e japonês by Berg.">
+<meta name="theme-color" content="#0b212b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<style>
+  :root{color-scheme:light dark;--petrol:#0b212b;--mint:#12b886;--mint-bright:#2ee6b8;
+    --coral:#ff6b4a;--bg:#eef3f1;--surface:#fff;--ink:#12262f;--muted:#5a7180;--line:#d3e0da}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+  .back{display:inline-block;margin-bottom:18px;color:var(--mint);font-weight:700;
+    text-decoration:none}
+  .hero{background:var(--petrol);color:#eaf4f0;border-radius:24px;padding:30px 26px}
+  .hero img{width:56px;height:56px;border-radius:14px}
+  .kicker{color:var(--mint-bright);font-size:.78rem;font-weight:800;
+    letter-spacing:.16em;text-transform:uppercase;margin:14px 0 4px}
+  h1{font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:0}
+  .hero p{color:#cfe3dc;margin:12px 0 0}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:20px 22px;margin-top:16px}
+  h2{margin:0 0 8px;font-size:1.2rem}
+  p,li{color:var(--muted)}
+  p{margin:.55em 0}
+  ul{margin:.4em 0;padding-left:1.2em}
+  code{background:var(--bg);border:1px solid var(--line);border-radius:6px;
+    padding:1px 6px;font-size:.92em;word-break:break-all}
+  strong{color:var(--ink)}
+  .warn{border-left:5px solid var(--coral);padding-left:12px}
+  footer{color:var(--muted);font-size:.9rem;margin-top:20px;padding:0 4px}
+  @media(prefers-color-scheme:dark){
+    :root{--bg:#08161d;--surface:#0f2833;--ink:#eaf4f0;--muted:#93aeb8;--line:#1e4252}
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← My Lexico Conceito</a>
+  <div class="hero">
+    <img src="icon.svg" alt="">
+    <p class="kicker">My Lexico Conceito · By Berg</p>
+    <h1>Privacidade</h1>
+    <p>Este é um <strong style="color:#fff">conceito paralelo</strong> do My Lexico,
+    feito para testar uma experiência nova. Ele tem base própria e não altera
+    o app principal. Esta página explica, sem juridiquês, o que ele guarda e
+    o que ele não faz.</p>
+  </div>
+
+  <section>
+    <h2>Base local, separada e vazia no começo</h2>
+    <p>Palavras, textos, configurações, revisão manual, progresso e histórico
+    de estudo ficam no armazenamento local do navegador ou do aplicativo
+    Android do Conceito, numa base separada da do My Lexico principal
+    (<code>my-lexico-conceito-v1</code>). A base publicada em
+    <code>data.json</code> nasce vazia, sem verbetes nem textos de exemplo:
+    qualquer exemplo de teste é escolha da pessoa e pode ser removido sem
+    tocar no que ela mesma guardou.</p>
+    <p>Nada disso é enviado automaticamente para servidor nenhum. A base só
+    sai do aparelho se a pessoa exportar, compartilhar ou salvar um backup.</p>
+  </section>
+
+  <section>
+    <h2>Google Drive (opcional, com limites reais)</h2>
+    <p>O backup no Google Drive é opcional e manual por padrão. Quando o login
+    direto funciona, ele acontece na tela oficial do Google; o Conceito nunca
+    pede nem guarda a senha Google. A permissão pedida é somente
+    <code>https://www.googleapis.com/auth/drive.file</code>, limitada aos
+    arquivos criados ou abertos pelo próprio app.</p>
+    <p>O backup vai para a pasta visível <strong>My Lexico</strong> do Drive da
+    pessoa, num arquivo próprio do Conceito
+    (<code>my-lexico-conceito-backup.json</code>), separado do backup do app
+    principal para um nunca sobrescrever o outro. Em conflito, nada é
+    sobrescrito silenciosamente: a pessoa escolhe.</p>
+    <p class="warn"><strong>Limites atuais, sem promessa:</strong> na web, o
+    login Google só funciona nas origens já autorizadas no cliente atual do
+    projeto — servido de um endereço novo, ele pode ser recusado até essa
+    origem ser autorizada. No APK do Conceito
+    (<code>com.berg.mylexico.conceito</code>) ainda não há cliente OAuth
+    Android registrado, então o login direto está indisponível nele; o
+    caminho é salvar/restaurar manualmente pelo seletor de arquivos ou
+    compartilhar.</p>
+  </section>
+
+  <section>
+    <h2>Áudio e ElevenLabs opcional</h2>
+    <p>Por padrão, a voz é a do próprio aparelho/navegador, sem enviar o texto
+    para fora. Se a pessoa escolher ElevenLabs nas configurações e colar a
+    própria chave, o trecho lido é enviado à ElevenLabs para gerar o áudio,
+    usando a conta e o crédito dela. A chave fica só neste aparelho: não
+    entra em backup, exportação nem Google Drive. Remover a chave ou zerar
+    tudo apaga essa chave do aparelho.</p>
+  </section>
+
+  <section>
+    <h2>Anki: importar é com você, criar card não é automático</h2>
+    <p>Importar um <code>.apkg</code> lê, no próprio aparelho, o arquivo que a
+    pessoa escolheu e traz os itens para as categorias do dicionário. O
+    Conceito <strong>não cria cards automaticamente</strong> no Anki. Se
+    houver exportação, ela gera um arquivo de texto (TSV) para a pessoa
+    importar manualmente no Anki, quando quiser.</p>
+  </section>
+
+  <section>
+    <h2>O que o Conceito não faz</h2>
+    <ul>
+      <li>Não usa analytics nem publicidade.</li>
+      <li>Não vende nem compartilha dados pessoais.</li>
+      <li>Não cria conta própria com senha.</li>
+      <li>Não pede acesso amplo ao Google Drive.</li>
+      <li>Não agenda revisão por algoritmo: a revisão é manual.</li>
+      <li>Não envia a base local sem ação ou autorização da pessoa.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Controle da pessoa</h2>
+    <p>É possível exportar backup, importar com prévia, remover o exemplo de
+    teste, desconectar o Google Drive e apagar itens ou zerar tudo neste
+    aparelho. Limpar os dados do navegador/aplicativo apaga a base local do
+    Conceito daquele aparelho — por isso o backup é recomendado. Apagar aqui
+    não apaga arquivo já salvo no Google Drive.</p>
+  </section>
+
+  <footer>
+    <p>Projeto pessoal de Berg · My Lexico Conceito (conceito-1.2).
+    Última atualização: 31 de dezembro de 2026.</p>
+  </footer>
+</main>
+</body>
+</html>

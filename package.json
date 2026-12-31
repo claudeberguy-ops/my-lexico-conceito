@@ -1,0 +1,10 @@
+{
+  "name": "my-lexico-conceito",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/modules.test.mjs",
+    "check": "node --check app.js && node --check parity.js && node --check core.js && node --check boot.js && node --check anki.js && node tests/modules.test.mjs"
+  }
+}

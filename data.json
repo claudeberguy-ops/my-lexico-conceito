@@ -1,0 +1,84 @@
+{
+  "languages": {
+    "en": {
+      "categories": [
+        {
+          "id": "texto-com-audio",
+          "title": "Texto com áudio",
+          "type": "texts"
+        },
+        {
+          "id": "palavras-soltas",
+          "items": [],
+          "title": "Palavras soltas",
+          "type": "words"
+        },
+        {
+          "id": "collocations",
+          "items": [],
+          "title": "Collocations",
+          "type": "words"
+        },
+        {
+          "id": "chunks",
+          "items": [],
+          "title": "Chunks",
+          "type": "words"
+        },
+        {
+          "id": "phrasal-verbs",
+          "items": [],
+          "title": "Phrasal verbs",
+          "type": "words"
+        },
+        {
+          "id": "idioms",
+          "items": [],
+          "title": "Idioms",
+          "type": "words"
+        }
+      ],
+      "label": "Inglês",
+      "speechLang": "en-US",
+      "texts": []
+    },
+    "ja": {
+      "categories": [
+        {
+          "id": "texto-com-audio",
+          "title": "Texto com áudio",
+          "type": "texts"
+        },
+        {
+          "id": "hiragana",
+          "items": [],
+          "title": "Hiragana",
+          "type": "words"
+        },
+        {
+          "id": "katakana",
+          "items": [],
+          "title": "Katakana",
+          "type": "words"
+        },
+        {
+          "id": "kanji",
+          "items": [],
+          "title": "Kanji",
+          "type": "words"
+        },
+        {
+          "id": "expressoes",
+          "items": [],
+          "title": "Expressões",
+          "type": "words"
+        }
+      ],
+      "label": "Japonês",
+      "speechLang": "ja-JP",
+      "texts": []
+    }
+  },
+  "schemaVersion": 2,
+  "seedMigration": "empty-base-v9.3.0"
+}
